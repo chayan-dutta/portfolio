@@ -1,5 +1,3 @@
-
-import React from 'react';
 import ThemeToggle from '../../shared/ThemeToggle/ThemeToggle';
 
 const Header = ({ currentTheme, onToggle }) => {
