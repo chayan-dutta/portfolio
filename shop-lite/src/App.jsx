@@ -1,10 +1,9 @@
 
 import { useState } from 'react';
-import ThemeToggle from './Shared/ThemeToggle/ThemeToggle';
+import Header from './layout/Header/Header';
 import './App.css';
 
 function App() {
-
   const [theme, setTheme] = useState('light');
 
   const toggleTheme = () => {
@@ -15,9 +14,8 @@ function App() {
 
   return (
     <div className={`app ${theme}`}>
-
-      <ThemeToggle
-        theme={theme}
+      <Header
+        currentTheme={theme}
         onToggle={toggleTheme}
       />
 
@@ -25,7 +23,6 @@ function App() {
         <h1>Welcome to ShopLite</h1>
         <p>Your simple shopping experience.</p>
       </main>
-
     </div>
   );
 }
