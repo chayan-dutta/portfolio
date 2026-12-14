@@ -1,24 +1,14 @@
-import { useState } from 'react';
+const ThemeToggle = ({ currentTheme, onToggle }) => {
 
-const ThemeToggle = () => {
+    return (
+        <>
+            <p>Current Theme: {currentTheme}</p>
 
-  const [theme, setTheme] = useState("light");
-
-  const toggleTheme = () => {
-    setTheme(
-      theme === "light" ? "dark" : "light"
+            <button onClick={onToggle}>
+                Toggle Theme
+            </button>
+        </>
     );
-  };
-
-  return (
-    <>
-      <p>Current Theme: {theme}</p>
-
-      <button onClick={toggleTheme}>
-        Toggle Theme
-      </button>
-    </>
-  );
 };
 
 export default ThemeToggle;
