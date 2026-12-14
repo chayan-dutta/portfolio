@@ -1,0 +1,101 @@
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+.app.light {
+  --background: #f4f5f7;
+  --surface: #ffffff;
+  --text-primary: #20242d;
+  --text-secondary: #667085;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+.app.dark {
+  --background: #171a23;
+  --surface: #252a36;
+  --text-primary: #f1f2f5;
+  --text-secondary: #b5bdcc;
+  --border: #353d4d;
+  --accent: #3b82f6;
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+.app.light {
+  --background: #f4f5f7;
+  --surface: #ffffff;
+  --text-primary: #20242d;
+  --text-secondary: #667085;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+.app.dark {
+  --background: #171a23;
+  --surface: #252a36;
+  --text-primary: #f1f2f5;
+  --text-secondary: #b5bdcc;
+  --border: #353d4d;
+  --accent: #3b82f6;
+}
+
+/* =========================
+   APPLICATION
+========================= */
+
+.app {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.main-content {
+  padding: 60px 6%;
+}
+
+.main-content p {
+  color: var(--text-secondary);
+}
+
+/* =========================
+   THEME TOGGLE
+========================= */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
