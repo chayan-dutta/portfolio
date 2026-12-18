@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./Login.css";
+import { loginUser } from "../services/authService";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -8,6 +9,7 @@ function Login() {
   const [showPass, setShowPass] = useState(false);
   const [errors, setErrors] = useState({});
 
+  
   const validateUsername = () => {
     if (!username.trim()) {
       setErrors((prev) => ({
@@ -50,17 +52,20 @@ function Login() {
     return true;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async  (e) => {
     e.preventDefault(); // prevents page reload on submit
 
     const isUsernameValid = validateUsername();
     const isPasswordValid = validatePassword();
 
     if (isUsernameValid && isPasswordValid) {
-      console.log("Username:", username);
-      console.log("Password:", password);
-
-      // We'll integrate DummyJSON authentication here next.
+      
+      try {
+        var response = await loginUser({username, password});
+        console.log(response);
+      } catch (error) {
+        console.log("Login failed:", error.response?.data);
+      }
     }
   };
 
