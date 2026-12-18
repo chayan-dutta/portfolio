@@ -3,13 +3,20 @@ import { useState } from "react";
 import "./Login.css";
 import { loginUser } from "../services/authService";
 
+/**
+ * Renders the login form and manages username, password, visibility,
+ * validation, and submission state.
+ */
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [errors, setErrors] = useState({});
 
-  
+  /**
+   * Validates the username field and updates its error state.
+   * @returns {boolean} True when the username is present.
+   */
   const validateUsername = () => {
     if (!username.trim()) {
       setErrors((prev) => ({
@@ -27,6 +34,10 @@ function Login() {
     return true;
   };
 
+  /**
+   * Validates the password length and requirement, then updates its error state.
+   * @returns {boolean} True when the password is present and at least 6 characters.
+   */
   const validatePassword = () => {
     if (!password.trim()) {
       setErrors((prev) => ({
@@ -52,6 +63,12 @@ function Login() {
     return true;
   };
 
+  /**
+   * Prevents the default form submission, validates the credentials,
+   * and submits them through the authentication service.
+   * @param {React.FormEvent<HTMLFormElement>} e - Login form submit event.
+   * @returns {Promise<void>}
+   */
   const handleSubmit = async  (e) => {
     e.preventDefault(); // prevents page reload on submit
 
