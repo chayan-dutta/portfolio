@@ -2,69 +2,127 @@
 import { useState } from "react";
 import "./Login.css";
 
-const Login = () => {
+function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const validateUsername = () => {
+    if (!username.trim()) {
+      setErrors((prev) => ({
+        ...prev,
+        username: "Username is required",
+      }));
+      return false;
+    }
+
+    setErrors((prev) => ({
+      ...prev,
+      username: "",
+    }));
+
+    return true;
+  };
+
+  const validatePassword = () => {
+    if (!password.trim()) {
+      setErrors((prev) => ({
+        ...prev,
+        password: "Password is required",
+      }));
+      return false;
+    }
+
+    if (password.length < 6) {
+      setErrors((prev) => ({
+        ...prev,
+        password: "Password must be at least 6 characters",
+      }));
+      return false;
+    }
+
+    setErrors((prev) => ({
+      ...prev,
+      password: "",
+    }));
+
+    return true;
+  };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    e.preventDefault(); // prevents page reload on submit
 
-    console.log(username);
-    console.log(password);
+    const isUsernameValid = validateUsername();
+    const isPasswordValid = validatePassword();
+
+    if (isUsernameValid && isPasswordValid) {
+      console.log("Username:", username);
+      console.log("Password:", password);
+
+      // We'll integrate DummyJSON authentication here next.
+    }
   };
 
   return (
-    <main className="login-page">
-      <div className="login-card">
-        <div className="login-heading">
-          <h1>Welcome Back!</h1>
-          <p>Sign in to continue to ShopLite.</p>
+    <div className="login-container">
+      <form className="login-form" onSubmit={handleSubmit} noValidate>
+        <h2>Login</h2>
+
+        <div className="form-group">
+          <label htmlFor="username">Username</label>
+
+          <input
+            id="username"
+            type="text"
+            placeholder="Enter your username"
+            value={username}
+            onChange={(e) => {
+              setUsername(e.target.value);
+              setErrors((prev) => ({ ...prev, username: "" }));
+            }}
+            onBlur={validateUsername}
+          />
+
+          {errors.username && (
+            <span className="error-message">{errors.username}</span>
+          )}
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
+        <div className="form-group">
+          <label htmlFor="password">Password</label>
+
+          <div className="password-input-wrapper">
             <input
-              id="username"
-              type="text"
-              placeholder="Enter your username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
+              id="password"
+              type={showPass ? "text" : "password"}
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setErrors((prev) => ({ ...prev, password: "" }));
+              }}
             />
+
+            <button
+              type="button"
+              onClick={() => setShowPass((prev) => !prev)}
+            >
+              {showPass ? "Hide" : "Show"}
+            </button>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
+          {errors.password && (
+            <span className="error-message">{errors.password}</span>
+          )}
+        </div>
 
-            <div className="password-field">
-              <input
-                id="password"
-                type={showPass ? "text" : "password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowPass(!showPass)}
-              >
-                {showPass ? "Hide" : "Show"}
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" className="login-submit">
-            Login
-          </button>
-        </form>
-      </div>
-    </main>
+        <button type="submit" className="login-button">
+          Login
+        </button>
+      </form>
+    </div>
   );
-};
+}
 
 export default Login;
